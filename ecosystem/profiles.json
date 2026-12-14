@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "description": "Peta migrasi ekosistem Windows / Microsoft Office ke alternatif Open Source ringan di Linux",
+  "apps": [
+    {
+      "id": "office-core",
+      "category": "Office Suite",
+      "ms_equivalent": "Microsoft Word, Excel, PowerPoint, Visio",
+      "linux_app": "LibreFluent (LibreOffice Patched)",
+      "description": "Suite dokumen, spreadsheet, presentasi, dan diagram open-source dengan Ribbon, shortcut, font metrik, dan kompatibilitas OOXML.",
+      "binary": "libreoffice",
+      "apt_package": "libreoffice",
+      "flatpak_id": null,
+      "tier": "core"
+    },
+    {
+      "id": "fonts-metric",
+      "category": "Font Fidelity",
+      "ms_equivalent": "Calibri, Cambria, Arial, Times New Roman",
+      "linux_app": "Crosextra Carlito/Caladea + Liberation",
+      "description": "Font open-source dengan metrik karakter 1:1 terhadap font Windows agar file .docx/.pptx tidak bergeser.",
+      "binary": null,
+      "apt_package": "fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation",
+      "check_font": "Carlito",
+      "flatpak_id": null,
+      "tier": "core"
+    },
+    {
+      "id": "notes-stylus",
+      "category": "Catatan & PDF",
+      "ms_equivalent": "Microsoft OneNote (Handwriting & PDF)",
+      "linux_app": "Xournal++",
+      "description": "Aplikasi catatan ringan dengan dukungan stylus, anotasi PDF, dan ekspor cepat.",
+      "binary": "xournalpp",
+      "apt_package": "xournalpp",
+      "flatpak_id": "com.github.xournalpp.xournalpp",
+      "tier": "ecosystem"
+    },
+    {
+      "id": "notes-kb",
+      "category": "Catatan & Sync",
+      "ms_equivalent": "Microsoft OneNote (Notebooks)",
+      "linux_app": "Joplin",
+      "description": "Notebook Markdown open-source dengan enkripsi E2E, sinkronisasi cloud, dan web clipper.",
+      "binary": "joplin",
+      "apt_package": null,
+      "flatpak_id": "net.cozic.joplin_desktop",
+      "tier": "ecosystem"
+    },
+    {
+      "id": "mail-calendar",
+      "category": "Email & Kalender",
+      "ms_equivalent": "Microsoft Outlook",
+      "linux_app": "Thunderbird / Betterbird",
+      "description": "Klien email, kalender, dan kontak open-source dengan dukungan tampilan 3-kolom ala Outlook.",
+      "binary": "thunderbird",
+      "apt_package": "thunderbird",
+      "flatpak_id": "eu.betterbird.Betterbird",
+      "tier": "ecosystem"
+    },
+    {
+      "id": "cloud-sync",
+      "category": "Cloud & Sync",
+      "ms_equivalent": "Microsoft OneDrive",
+      "linux_app": "Nextcloud Desktop / Syncthing / rclone",
+      "description": "Sinkronisasi folder lintas perangkat open-source (cloud pribadi maupun peer-to-peer tanpa server).",
+      "binary": "syncthing",
+      "apt_package": "syncthing rclone",
+      "flatpak_id": "com.nextcloud.desktopclient.nextcloud",
+      "tier": "ecosystem"
+    },
+    {
+      "id": "screenshot",
+      "category": "Screenshot & Anotasi",
+      "ms_equivalent": "Windows Snipping Tool",
+      "linux_app": "Flameshot",
+      "description": "Alat tangkapan layar cepat dengan panah, kotak sorotan, blur, dan salin instan ke clipboard.",
+      "binary": "flameshot",
+      "apt_package": "flameshot",
+      "flatpak_id": "org.flameshot.Flameshot",
+      "tier": "ecosystem"
+    },
+    {
+      "id": "quick-paint",
+      "category": "Editor Gambar Ringan",
+      "ms_equivalent": "Microsoft Paint",
+      "linux_app": "Drawing / Pinta",
+      "description": "Editor gambar ringan untuk crop, resize, teks, dan anotasi cepat tanpa perlu GIMP.",
+      "binary": "drawing",
+      "apt_package": "drawing",
+      "flatpak_id": "com.github.PintaProject.Pinta",
+      "tier": "ecosystem"
+    }
+  ]
+}

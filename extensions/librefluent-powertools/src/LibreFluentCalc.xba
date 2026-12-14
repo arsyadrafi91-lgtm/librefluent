@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="LibreFluentCalc" script:language="StarBasic">REM  *****  LibreFluent Calc Power Tools (MPL-2.0)  *****
+Option Explicit
+
+Sub PasteValuesInstant()
+    Dim oDoc As Object, oFrame As Object, oDisp As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.sheet.SpreadsheetDocument&quot;) Then Exit Sub
+    oFrame = oDoc.CurrentController.Frame
+    oDisp = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
+    Dim args(5) As New com.sun.star.beans.PropertyValue
+    args(0).Name = &quot;Flags&quot;        : args(0).Value = &quot;SVD&quot;
+    args(1).Name = &quot;FormulaCommand&quot;: args(1).Value = 0
+    args(2).Name = &quot;SkipEmptyCells&quot;: args(2).Value = False
+    args(3).Name = &quot;Transpose&quot;    : args(3).Value = False
+    args(4).Name = &quot;AsLink&quot;       : args(4).Value = False
+    args(5).Name = &quot;MoveMode&quot;     : args(5).Value = 4
+    oDisp.executeDispatch(oFrame, &quot;.uno:InsertContents&quot;, &quot;&quot;, 0, args())
+End Sub
+
+Sub FormatExcelTableHeader()
+    Dim oDoc As Object, oSheet As Object, oCursor As Object, oHeader As Object
+    Dim oFrame As Object, oDisp As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.sheet.SpreadsheetDocument&quot;) Then Exit Sub
+    oSheet = oDoc.CurrentController.ActiveSheet
+    oCursor = oSheet.createCursor()
+    oCursor.gotoStartOfUsedArea(False)
+    oCursor.gotoEndOfUsedArea(True)
+    Dim nStartCol As Long, nEndCol As Long, nHeaderRow As Long
+    nStartCol = oCursor.RangeAddress.StartColumn
+    nEndCol   = oCursor.RangeAddress.EndColumn
+    nHeaderRow = oCursor.RangeAddress.StartRow
+
+    oHeader = oSheet.getCellRangeByPosition(nStartCol, nHeaderRow, nEndCol, nHeaderRow)
+    oHeader.CellBackColor = RGB(16, 124, 65)
+    oHeader.CharColor = RGB(255, 255, 255)
+    oHeader.CharWeight = com.sun.star.awt.FontWeight.BOLD
+    oHeader.HoriJustify = com.sun.star.table.CellHoriJustify.CENTER
+
+    Dim c As Long
+    For c = nStartCol To nEndCol
+        oSheet.Columns(c).OptimalWidth = True
+    Next c
+
+    oDoc.CurrentController.freezeAtPosition(0, nHeaderRow + 1)
+    oDoc.CurrentController.select(oCursor)
+    oFrame = oDoc.CurrentController.Frame
+    oDisp = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
+    oDisp.executeDispatch(oFrame, &quot;.uno:DataFilterAutoFilter&quot;, &quot;&quot;, 0, Array())
+End Sub
+
+Sub RemoveDuplicatesSelection()
+    Dim oDoc As Object, oSel As Object, oSheet As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.sheet.SpreadsheetDocument&quot;) Then Exit Sub
+    oSel = oDoc.CurrentSelection
+    If Not oSel.supportsService(&quot;com.sun.star.sheet.SheetCellRange&quot;) Then
+        MsgBox &quot;Pilih rentang tabel (sel) terlebih dahulu sebelum menghapus duplikat.&quot;, 48, &quot;LibreFluent Calc&quot;
+        Exit Sub
+    End If
+
+    oSheet = oSel.Spreadsheet
+    Dim addr As Object
+    addr = oSel.RangeAddress
+    Dim seen As New Collection
+    Dim r As Long, c As Long, key As String
+    Dim dupRows() As Long
+    Dim dupCount As Long
+    dupCount = 0
+
+    On Error Resume Next
+    For r = addr.StartRow To addr.EndRow
+        key = &quot;&quot;
+        For c = addr.StartColumn To addr.EndColumn
+            key = key &amp; Chr(31) &amp; oSheet.getCellByPosition(c, r).String
+        Next c
+        Err.Clear
+        seen.Add True, key
+        If Err.Number &lt;&gt; 0 Then
+            ReDim Preserve dupRows(dupCount)
+            dupRows(dupCount) = r
+            dupCount = dupCount + 1
+            Err.Clear
+        End If
+    Next r
+    On Error GoTo 0
+
+    If dupCount = 0 Then
+        MsgBox &quot;Tidak ditemukan baris duplikat pada rentang yang dipilih.&quot;, 64, &quot;LibreFluent Calc&quot;
+        Exit Sub
+    End If
+
+    Dim i As Long
+    For i = dupCount - 1 To 0 Step -1
+        oSheet.Rows.removeByIndex(dupRows(i), 1)
+    Next i
+    MsgBox &quot;Berhasil menghapus &quot; &amp; CStr(dupCount) &amp; &quot; baris duplikat.&quot;, 64, &quot;LibreFluent Calc&quot;
+End Sub
+
+Sub QuickFormatCurrencyIDR()
+    Dim oDoc As Object, oSel As Object, oSheet As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.sheet.SpreadsheetDocument&quot;) Then Exit Sub
+    oSel = oDoc.CurrentSelection
+    If Not oSel.supportsService(&quot;com.sun.star.sheet.SheetCellRange&quot;) Then Exit Sub
+    Dim oLocale As New com.sun.star.lang.Locale
+    oLocale.Language = &quot;id&quot;
+    oLocale.Country  = &quot;ID&quot;
+    Dim sFmt As String
+    sFmt = &quot;[$Rp-421] #,##0;-[$Rp-421] #,##0&quot;
+    Dim nKey As Long
+    nKey = oDoc.NumberFormats.queryKey(sFmt, oLocale, False)
+    If nKey = -1 Then
+        nKey = oDoc.NumberFormats.addNew(sFmt, oLocale)
+    End If
+    oSel.NumberFormat = nKey
+    oSheet = oSel.Spreadsheet
+    Dim c As Long
+    For c = oSel.RangeAddress.StartColumn To oSel.RangeAddress.EndColumn
+        oSheet.Columns(c).OptimalWidth = True
+    Next c
+End Sub
+</script:module>

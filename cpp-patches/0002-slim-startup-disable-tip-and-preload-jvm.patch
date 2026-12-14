@@ -1,0 +1,42 @@
+From: LibreFluent Contributors <dev@librefluent.local>
+Subject: [PATCH 2/3] Slim startup defaults: disable Tip-of-the-Day, CrashReport, thumbnail, and cap graphic cache
+
+Applies LibreFluent's memory-conscious startup and cache ceilings directly
+at compile time for low-RAM Linux laptops (4GB-8GB).
+
+Target: LibreOffice 24.2 / 25.x (officecfg)
+License: MPL-2.0
+---
+--- a/officecfg/registry/schema/org/openoffice/Office/Common.xcs
++++ b/officecfg/registry/schema/org/openoffice/Office/Common.xcs
+@@ -1620,7 +1620,7 @@
+           <prop oor:name="GraphicMemoryLimit" oor:type="xs:int" oor:nillable="false">
+             <info>
+               <desc>Specifies the allowed cumulated memory that graphic objects can occupy before swapping to disk.</desc>
+             </info>
+-            <value>300000000</value>
++            <value>134217728</value>
+           </prop>
+@@ -3170,7 +3170,7 @@
+           <prop oor:name="GenerateThumbnail" oor:type="xs:boolean" oor:nillable="false">
+             <info>
+               <desc>Specifies whether to generate a thumbnail image inside the archive file.</desc>
+             </info>
+-            <value>true</value>
++            <value>false</value>
+           </prop>
+@@ -6420,14 +6420,14 @@
+         <prop oor:name="CrashReport" oor:type="xs:boolean" oor:nillable="false">
+           <info>
+             <desc>Enable sending crash reports to The Document Foundation</desc>
+           </info>
+-          <value>true</value>
++          <value>false</value>
+         </prop>
+         <prop oor:name="ShowTipOfTheDay" oor:type="xs:boolean" oor:nillable="false">
+           <info>
+             <desc>Determines whether the Tip-of-the-Day dialog is shown on startup.</desc>
+           </info>
+-          <value>true</value>
++          <value>false</value>
+         </prop>

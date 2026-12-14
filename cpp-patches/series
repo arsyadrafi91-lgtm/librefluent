@@ -1,0 +1,4 @@
+# LibreFluent Quilt Patch Series for LibreOffice 25.x Core Source (Phase 4)
+0001-default-tabbed-ribbon-and-ooxml-interop.patch
+0002-slim-startup-disable-tip-and-preload-jvm.patch
+0003-calc-excel-a1-and-wildcard-interop-defaults.patch

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="LibreFluentImpress" script:language="StarBasic">REM  *****  LibreFluent Impress Power Tools (MPL-2.0)  *****
+Option Explicit
+
+Sub ApplyWidescreen16x9()
+    Dim oDoc As Object, i As Long, oPage As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.presentation.PresentationDocument&quot;) Then Exit Sub
+    For i = 0 To oDoc.DrawPages.Count - 1
+        oPage = oDoc.DrawPages.getByIndex(i)
+        oPage.Width  = 28000
+        oPage.Height = 15750
+    Next i
+    MsgBox &quot;Semua slide (&quot; &amp; CStr(oDoc.DrawPages.Count) &amp; &quot;) berhasil disesuaikan ke format Widescreen 16:9.&quot;, 64, &quot;LibreFluent Impress&quot;
+End Sub
+
+Sub DuplicateSlideQuick()
+    Dim oDoc As Object, oFrame As Object, oDisp As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.presentation.PresentationDocument&quot;) Then Exit Sub
+    oFrame = oDoc.CurrentController.Frame
+    oDisp = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
+    oDisp.executeDispatch(oFrame, &quot;.uno:DuplicatePage&quot;, &quot;&quot;, 0, Array())
+End Sub
+</script:module>

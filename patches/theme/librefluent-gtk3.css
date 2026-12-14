@@ -1,0 +1,29 @@
+/*
+ * LibreFluent Subtle GTK3 Polish (Phase 2)
+ * Clean, lightweight Microsoft Fluent-inspired styling for notebookbar tabs
+ * and tool buttons without breaking Linux Mint / Ubuntu desktop themes.
+ * Imported conditionally via ~/.config/gtk-3.0/gtk.css with clean rollback markers.
+ */
+
+/* Modern rounded pill hover on toolbar & ribbon buttons */
+toolbar button,
+toolbar toolbutton > button {
+  border-radius: 5px;
+  transition: background-color 120ms ease-out;
+}
+
+/* Crisp Fluent tab strip underline accent */
+notebook > header.top tabs > tab {
+  border-radius: 4px 4px 0 0;
+  padding: 4px 10px;
+}
+
+notebook > header.top tabs > tab:checked {
+  box-shadow: inset 0 -2px 0 #0078D4;
+}
+
+/* Clean rounded focus & entry corners */
+entry,
+combobox > box > button {
+  border-radius: 4px;
+}

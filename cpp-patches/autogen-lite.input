@@ -1,0 +1,30 @@
+# LibreFluent Slim / Ultra-Light LibreOffice 25.x+ Source Build Profile
+# Designed for GitHub Actions CI runners (4+ cores, 16GB RAM, 60GB+ SSD)
+# Produces a noticeably lighter, faster-starting native LibreOffice build
+# focused on GTK3 Linux desktops (Linux Mint, Ubuntu, Debian, Fedora).
+
+--enable-release-build
+--with-vendor=LibreFluent Open-Source Project
+--enable-mergelibs=more
+--enable-lto
+
+# Slim Linux GTK3 desktop target (strip unused Qt/KDE/Evolution/SDK bloat)
+--enable-gtk3
+--disable-qt5
+--disable-qt6
+--disable-kf5
+--disable-kf6
+--disable-kde5
+--disable-evolution2
+--disable-odk
+--disable-online-update
+--disable-breakpad
+--disable-gio
+--disable-avmedia
+--without-java
+--without-junit
+--without-doxygen
+--without-help
+--with-theme=colibre
+--with-lang=en-US id
+--with-package-format=deb

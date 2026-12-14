@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="LibreFluentWriter" script:language="StarBasic">REM  *****  LibreFluent Writer Power Tools (MPL-2.0)  *****
+Option Explicit
+
+Sub ApplyModernWordStyles()
+    Dim oDoc As Object, oStyles As Object, oStyle As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.text.TextDocument&quot;) Then Exit Sub
+    oStyles = oDoc.StyleFamilies.getByName(&quot;ParagraphStyles&quot;)
+
+    If oStyles.hasByName(&quot;Standard&quot;) Then
+        oStyle = oStyles.getByName(&quot;Standard&quot;)
+        oStyle.CharFontName = &quot;Calibri&quot;
+        oStyle.CharHeight = 11
+        oStyle.ParaBottomMargin = 212
+        Dim oSpacing As New com.sun.star.style.LineSpacing
+        oSpacing.Mode = com.sun.star.style.LineSpacingMode.PROP
+        oSpacing.Height = 115
+        oStyle.ParaLineSpacing = oSpacing
+    End If
+
+    If oStyles.hasByName(&quot;Heading 1&quot;) Then
+        oStyle = oStyles.getByName(&quot;Heading 1&quot;)
+        oStyle.CharFontName = &quot;Cambria&quot;
+        oStyle.CharHeight = 16
+        oStyle.CharColor = RGB(24, 90, 189)
+        oStyle.CharWeight = com.sun.star.awt.FontWeight.BOLD
+        oStyle.ParaTopMargin = 423
+        oStyle.ParaBottomMargin = 141
+    End If
+
+    If oStyles.hasByName(&quot;Heading 2&quot;) Then
+        oStyle = oStyles.getByName(&quot;Heading 2&quot;)
+        oStyle.CharFontName = &quot;Calibri&quot;
+        oStyle.CharHeight = 13
+        oStyle.CharColor = RGB(43, 87, 154)
+        oStyle.CharWeight = com.sun.star.awt.FontWeight.BOLD
+        oStyle.ParaTopMargin = 300
+        oStyle.ParaBottomMargin = 100
+    End If
+
+    MsgBox &quot;Gaya dokumen modern (Calibri 11pt + Heading Cambria Biru) berhasil diterapkan.&quot;, 64, &quot;LibreFluent Writer&quot;
+End Sub
+
+Sub InsertModernCoverBlock()
+    Dim oDoc As Object, oText As Object, oCursor As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.text.TextDocument&quot;) Then Exit Sub
+    oText = oDoc.Text
+    oCursor = oText.createTextCursor()
+    oCursor.gotoStart(False)
+
+    oCursor.ParaStyleName = &quot;Title&quot;
+    oCursor.CharFontName = &quot;Cambria&quot;
+    oCursor.CharHeight = 24
+    oCursor.CharColor = RGB(24, 90, 189)
+    oCursor.CharWeight = com.sun.star.awt.FontWeight.BOLD
+    oText.insertString(oCursor, &quot;JUDUL DOKUMEN UTAMA&quot;, False)
+    oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)
+
+    oCursor.ParaStyleName = &quot;Standard&quot;
+    oCursor.CharFontName = &quot;Calibri&quot;
+    oCursor.CharHeight = 11
+    oCursor.CharColor = RGB(96, 94, 92)
+    oCursor.CharWeight = com.sun.star.awt.FontWeight.NORMAL
+    oText.insertString(oCursor, &quot;Subjudul / Organisasi  •  &quot; &amp; Format(Now(), &quot;dd mmmm yyyy&quot;), False)
+    oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)
+    oText.insertControlCharacter(oCursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False)
+End Sub
+
+Sub CleanSelectionFormatting()
+    Dim oDoc As Object, oFrame As Object, oDisp As Object
+    oDoc = ThisComponent
+    If Not oDoc.supportsService(&quot;com.sun.star.text.TextDocument&quot;) Then Exit Sub
+    oFrame = oDoc.CurrentController.Frame
+    oDisp = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
+    oDisp.executeDispatch(oFrame, &quot;.uno:ResetAttributes&quot;, &quot;&quot;, 0, Array())
+End Sub
+</script:module>

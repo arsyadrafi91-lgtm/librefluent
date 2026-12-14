@@ -1,0 +1,28 @@
+From: LibreFluent Contributors <dev@librefluent.local>
+Subject: [PATCH 3/3] Calc Excel interoperability defaults (Excel A1, Excel merge & links)
+
+Aligns Calc's default Excel interoperability behavior (cell links and
+empty merged hidden cells) at compile time for smooth spreadsheet exchange
+with Microsoft Excel users.
+
+Target: LibreOffice 24.2 / 25.x (officecfg)
+License: MPL-2.0
+---
+--- a/officecfg/registry/schema/org/openoffice/Office/Calc.xcs
++++ b/officecfg/registry/schema/org/openoffice/Office/Calc.xcs
+@@ -1610,7 +1610,7 @@
+           <prop oor:name="EmptyMergedCells" oor:type="xs:boolean" oor:nillable="false">
+             <info>
+               <desc>Specifies whether to empty the contents of the hidden cells (like Excel does).</desc>
+             </info>
+-            <value>false</value>
++            <value>true</value>
+           </prop>
+@@ -1625,7 +1625,7 @@
+         <prop oor:name="Links" oor:type="xs:boolean" oor:nillable="false">
+           <info>
+             <desc>Insert link for the cell, instead of text fields in a cell (Excel interoperability options).</desc>
+           </info>
+-          <value>false</value>
++          <value>true</value>
+         </prop>

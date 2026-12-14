@@ -1,0 +1,57 @@
+name: LibreFluent CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LibreOffice, GTK3, and Metric-Compatible Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-draw \
+            libreoffice-gtk3 libreoffice-style-colibre \
+            fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-opensymbol \
+            python3-gi gir1.2-gtk-3.0 dpkg-dev
+          fc-cache -f
+
+      - name: Run Full Verification Suite
+        run: ./tests/verify.sh
+
+      - name: Verify 8/8 Metric-Compatible Font Fidelity
+        run: |
+          mkdir -p ~/.config/fontconfig/conf.d
+          cp patches/fonts/60-librefluent-ms-fonts.conf ~/.config/fontconfig/conf.d/
+          fc-cache -f
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, "tools")
+          import benchmark
+          res = benchmark.audit_fonts()
+          ok = sum(1 for v in res.values() if v["metric_compatible"])
+          print(f"Font fidelity score: {ok}/{len(res)}")
+          for k, v in res.items():
+              print(f"  {k:<18} -> {v['resolved_family']} ({v['metric_compatible']})")
+          assert ok == len(res), f"Expected {len(res)}/{len(res)} metric-compatible fonts, got {ok}"
+          EOF
+
+      - name: Build and Validate .deb Package
+        run: |
+          ./packaging/build_deb.sh 1.0.0
+          dpkg-deb --contents dist/librefluent_1.0.0_all.deb | head -n 40
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: librefluent-packages
+          path: |
+            build/*.oxt
+            dist/*.deb
