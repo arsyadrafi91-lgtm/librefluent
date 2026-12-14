@@ -20,3 +20,11 @@ __pycache__/
 .DS_Store
 *~
 *.swp
+
+# Remotion promo video dependencies & rendered outputs
+promo-video/node_modules/
+promo-video/out/
+promo-video/.remotion/
+promo-video/public/soundtrack.wav
+
+
