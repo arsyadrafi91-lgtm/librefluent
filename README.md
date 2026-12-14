@@ -3,9 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/arsyadrafi91-lgtm/librefluent/stargazers"><img src="https://img.shields.io/github/stars/arsyadrafi91-lgtm/librefluent?style=for-the-badge&color=F59E0B" alt="GitHub Stars"/></a>
+  <a href="https://github.com/arsyadrafi91-lgtm/librefluent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/arsyadrafi91-lgtm/librefluent/ci.yml?style=for-the-badge&label=CI" alt="CI Status"/></a>
+  <a href="https://github.com/arsyadrafi91-lgtm/librefluent/releases"><img src="https://img.shields.io/github/v/release/arsyadrafi91-lgtm/librefluent?style=for-the-badge&color=0078D4" alt="Latest Release"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MPL--2.0-0078D4?style=for-the-badge" alt="License: MPL-2.0"/></a>
   <img src="https://img.shields.io/badge/Platform-Linux-107C41?style=for-the-badge&logo=linux&logoColor=white" alt="Platform: Linux"/>
-  <img src="https://img.shields.io/badge/LibreOffice-7.6%20%7C%2024.2%20%7C%2025.x-18A303?style=for-the-badge&logo=libreoffice&logoColor=white" alt="LibreOffice 7.6+"/>
   <img src="https://img.shields.io/badge/Telemetry-Zero-0F172A?style=for-the-badge" alt="Zero Telemetry"/>
   <img src="https://img.shields.io/badge/Rollback-100%25%20Safe-22C55E?style=for-the-badge" alt="100% Safe Rollback"/>
 </p>
@@ -42,7 +44,7 @@
 ### Option 1 — Instant User Install (Zero `sudo`, Any Linux Distro)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/librefluent.git
+git clone https://github.com/arsyadrafi91-lgtm/librefluent.git
 cd librefluent
 ./tools/install.sh
 ```

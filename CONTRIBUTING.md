@@ -15,7 +15,7 @@ Thank you for helping make migrating from Windows to Linux smoother for everyone
 ## Development Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/librefluent.git
+git clone https://github.com/arsyadrafi91-lgtm/librefluent.git
 cd librefluent
 ```
 
