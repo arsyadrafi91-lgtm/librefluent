@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="LibreFluent — Make LibreOffice Feel Like Microsoft Office on Linux">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="52%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B3B69"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="82%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="15%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="tileX" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="tileP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="tileD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect width="1200" height="340" rx="20" fill="url(#heroBg)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#glowBlue)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#glowGreen)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="19" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Subtle Grid Accents -->
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="760" y1="0" x2="760" y2="340"/>
+  </g>
+
+  <!-- Left Column: Brand & Pitch -->
+  <g transform="translate(64, 58)">
+    <!-- Pill badge -->
+    <rect x="0" y="0" width="292" height="30" rx="15" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="146" y="20" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#7DD3FC" text-anchor="middle">100% OPEN SOURCE • MPL-2.0 • ZERO TELEMETRY</text>
+
+    <!-- Main Title -->
+    <text x="0" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">Libre<tspan fill="#38BDF8">Fluent</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="0" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#E2E8F0">Make LibreOffice feel like Microsoft Office on Linux —</text>
+    <text x="0" y="164" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#94A3B8">familiar Ribbon, 35+ shortcuts, zero broken .docx, ultra-light.</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 196)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="136" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="68" y="21" fill="#F8FAFC" text-anchor="middle">Fluent Ribbon UI</text>
+
+      <rect x="148" y="0" width="142" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="219" y="21" fill="#F8FAFC" text-anchor="middle">Excel Formulas Tab</text>
+
+      <rect x="302" y="0" width="146" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="375" y="21" fill="#F8FAFC" text-anchor="middle">+0.4 MB Overhead</text>
+
+      <rect x="460" y="0" width="142" height="32" rx="8" fill="#22C55E" fill-opacity="0.18" stroke="#4ADE80" stroke-opacity="0.45"/>
+      <text x="531" y="21" fill="#86EFAC" text-anchor="middle">100% Rollback Safe</text>
+    </g>
+  </g>
+
+  <!-- Right Column: 4 Fluent App Tiles + Mini Ribbon Mockup -->
+  <g transform="translate(788, 42)" filter="url(#shadow)">
+    <!-- Mini Window Card -->
+    <rect x="0" y="0" width="356" height="256" rx="14" fill="#1E293B" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+    <!-- Window Titlebar -->
+    <rect x="0" y="0" width="356" height="34" rx="14" fill="#0F172A"/>
+    <rect x="0" y="20" width="356" height="14" fill="#0F172A"/>
+    <circle cx="20" cy="17" r="5" fill="#EF4444"/>
+    <circle cx="38" cy="17" r="5" fill="#F59E0B"/>
+    <circle cx="56" cy="17" r="5" fill="#22C55E"/>
+    <text x="178" y="21" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1" text-anchor="middle">LibreFluent Suite v1.0</text>
+
+    <!-- Mock Ribbon Tabs -->
+    <g transform="translate(14, 46)" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">
+      <text x="8" y="13" fill="#94A3B8">File</text>
+      <text x="42" y="13" fill="#FFFFFF">Home</text>
+      <rect x="38" y="18" width="36" height="2.5" rx="1.2" fill="#38BDF8"/>
+      <text x="86" y="13" fill="#94A3B8">Insert</text>
+      <text x="130" y="13" fill="#94A3B8">Page Layout</text>
+      <text x="206" y="13" fill="#34D399">Formulas</text>
+      <text x="268" y="13" fill="#94A3B8">Data</text>
+      <text x="304" y="13" fill="#94A3B8">View</text>
+      <line x1="0" y1="22" x2="328" y2="22" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    </g>
+
+    <!-- 4 Fluent App Tile Icons inside Card -->
+    <g transform="translate(24, 92)">
+      <!-- Writer (W) -->
+      <rect x="0" y="0" width="66" height="66" rx="14" fill="url(#tileW)"/>
+      <text x="33" y="45" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">W</text>
+      <text x="33" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Writer</text>
+      <text x="33" y="98" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8" text-anchor="middle">.docx</text>
+
+      <!-- Calc (X) -->
+      <g transform="translate(81, 0)">
+        <rect x="0" y="0" width="66" height="66" rx="14" fill="url(#tileX)"/>
+        <text x="33" y="45" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">X</text>
+        <text x="33" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Calc</text>
+        <text x="33" y="98" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8" text-anchor="middle">.xlsx</text>
+      </g>
+
+      <!-- Impress (P) -->
+      <g transform="translate(162, 0)">
+        <rect x="0" y="0" width="66" height="66" rx="14" fill="url(#tileP)"/>
+        <text x="33" y="45" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>
+        <text x="33" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Impress</text>
+        <text x="33" y="98" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8" text-anchor="middle">.pptx</text>
+      </g>
+
+      <!-- Draw (D) -->
+      <g transform="translate(243, 0)">
+        <rect x="0" y="0" width="66" height="66" rx="14" fill="url(#tileD)"/>
+        <text x="33" y="45" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">D</text>
+        <text x="33" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Draw</text>
+        <text x="33" y="98" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8" text-anchor="middle">PDF/SVG</text>
+      </g>
+    </g>
+
+    <!-- Bottom Status Strip inside Card -->
+    <rect x="16" y="212" width="324" height="28" rx="7" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <circle cx="30" cy="226" r="4" fill="#22C55E"/>
+    <text x="42" y="230" font-family="monospace" font-size="11" fill="#CBD5E1">./tools/install.sh  # 0 root • instant setup</text>
+  </g>
+</svg>

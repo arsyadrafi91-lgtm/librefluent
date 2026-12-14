@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the FAQ & Quick Start
+    url: https://github.com/YOUR_USERNAME/librefluent#readme
+    about: Check the README for quick install flags, shortcut cheat sheet, and rollback instructions.

@@ -1,0 +1,31 @@
+name: Feature / MS Office Parity Request
+description: Suggest a missing Microsoft Office shortcut, Ribbon button, template, Power Tool, or Linux ecosystem app.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component Area
+      options:
+        - Ribbon UI (Writer / Calc / Impress / Draw)
+        - Keyboard Shortcut Parity
+        - Font & OOXML Compatibility
+        - Power Tools (.oxt)
+        - Modern Templates
+        - Control Center / Ecosystem Hub
+        - Performance & Packaging (.deb / Flatpak / C++ Quilt)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the Microsoft Office feature or workflow
+      description: How does it work in Microsoft Office, and how would you like LibreFluent to handle it?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or Screenshots
+      description: Optional screenshots, UNO command names, or references.

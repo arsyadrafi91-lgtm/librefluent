@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug with LibreFluent installation, Ribbon UI, shortcuts, fonts, or rollback.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clearly describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Linux Distribution & Desktop Environment
+      placeholder: "e.g., Linux Mint 22.3 (Cinnamon), Ubuntu 24.04 (GNOME), Fedora 41 (KDE)"
+    validations:
+      required: true
+  - type: input
+    id: lo_version
+    attributes:
+      label: LibreOffice Version
+      description: Output of `libreoffice --version`
+      placeholder: "e.g., LibreOffice 24.2.7.2"
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Control Center Status Output
+      description: Paste output of `./tools/control-center/librefluent_cc.py --status`
+      render: shell
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `./tools/install.sh`
+        2. Open LibreOffice Calc
+        3. Press `Alt + =`
+    validations:
+      required: true

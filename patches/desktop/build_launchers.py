@@ -77,12 +77,13 @@ StartupNotify=true
         dest.chmod(0o755)
 
     if cc_exec:
+        quoted_exec = f'"{cc_exec}"' if " " in cc_exec else cc_exec
         cc_content = f"""[Desktop Entry]
 Version=1.0
 Type=Application
 Name=LibreFluent Control Center
 Comment=Manage MS-Office Mode, Performance Profile, Benchmark & Linux Ecosystem Hub
-Exec={cc_exec}
+Exec={quoted_exec}
 Icon=librefluent-cc
 Terminal=false
 Categories=Office;Settings;
