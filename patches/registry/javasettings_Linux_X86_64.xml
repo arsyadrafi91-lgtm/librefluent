@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Disables automatic JVM initialization on startup to reduce cold-start latency and RAM usage.
+     Users who need LibreOffice Base / Java extensions can re-enable JRE in Tools -> Options -> Advanced. -->
+<java xmlns="http://openoffice.org/2004/java/framework/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <enabled xsi:nil="false">false</enabled>
+  <userClassPath xsi:nil="true"/>
+  <vmParameters xsi:nil="true"/>
+  <jreLocations xsi:nil="true"/>
+  <javaInfo xsi:nil="true"/>
+</java>

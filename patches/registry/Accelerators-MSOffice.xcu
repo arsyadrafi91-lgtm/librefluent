@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Accelerators"
+    oor:package="org.openoffice.Office">
+  <node oor:name="PrimaryKeys">
+    <!-- Global MS Office shortcuts -->
+    <node oor:name="Global">
+      <!-- Ctrl+K: Insert Hyperlink -->
+      <node oor:name="K_MOD1" oor:op="replace">
+        <prop oor:name="Command"><value xml:lang="en-US">.uno:HyperlinkDialog</value></prop>
+      </node>
+      <!-- Ctrl+Shift+V: Paste Unformatted Text (modern Office 365 standard) -->
+      <node oor:name="V_SHIFT_MOD1" oor:op="replace">
+        <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteUnformatted</value></prop>
+      </node>
+      <!-- Ctrl+Alt+V: Paste Special dialog -->
+      <node oor:name="V_MOD1_MOD2" oor:op="replace">
+        <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop>
+      </node>
+    </node>
+
+    <node oor:name="Modules">
+      <!-- ==================== WRITER (MS Word parity) ==================== -->
+      <node oor:name="com.sun.star.text.TextDocument">
+        <!-- Ctrl+D: Font dialog -->
+        <node oor:name="D_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FontDialog</value></prop>
+        </node>
+        <!-- Ctrl+M / Ctrl+Shift+M: Increase / Decrease Indent -->
+        <node oor:name="M_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:IncrementIndent</value></prop>
+        </node>
+        <node oor:name="M_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:DecrementIndent</value></prop>
+        </node>
+        <!-- Ctrl+Space: Clear Direct Formatting -->
+        <node oor:name="SPACE_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:ResetAttributes</value></prop>
+        </node>
+        <!-- Ctrl+Shift+C: Format Painter (Clone Formatting) -->
+        <node oor:name="C_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FormatPaintbrush</value></prop>
+        </node>
+        <!-- Ctrl+Shift+L: Bulleted List -->
+        <node oor:name="L_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:DefaultBullet</value></prop>
+        </node>
+        <!-- Ctrl+] / Ctrl+[: Grow / Shrink Font Size -->
+        <node oor:name="BRACKETRIGHT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Grow</value></prop>
+        </node>
+        <node oor:name="BRACKETLEFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Shrink</value></prop>
+        </node>
+        <!-- Ctrl+1 / Ctrl+2 / Ctrl+5: Line Spacing 1.0 / 2.0 / 1.5 -->
+        <node oor:name="1_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara1</value></prop>
+        </node>
+        <node oor:name="2_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara2</value></prop>
+        </node>
+        <node oor:name="5_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:SpacePara15</value></prop>
+        </node>
+        <!-- Ctrl+Alt+1/2/3: Heading 1 / 2 / 3 (Word standard) -->
+        <node oor:name="1_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 1&amp;FamilyName:string=ParagraphStyles</value></prop>
+        </node>
+        <node oor:name="2_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 2&amp;FamilyName:string=ParagraphStyles</value></prop>
+        </node>
+        <node oor:name="3_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:StyleApply?Style:string=Heading 3&amp;FamilyName:string=ParagraphStyles</value></prop>
+        </node>
+        <!-- Ctrl+Shift+E: Toggle Track Changes -->
+        <node oor:name="E_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:TrackChanges</value></prop>
+        </node>
+        <!-- Ctrl+Alt+M: Insert Comment -->
+        <node oor:name="M_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:InsertAnnotation</value></prop>
+        </node>
+        <!-- Ctrl+= / Ctrl+Shift+=: Subscript / Superscript -->
+        <node oor:name="EQUAL_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:SubScript</value></prop>
+        </node>
+        <node oor:name="EQUAL_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:SuperScript</value></prop>
+        </node>
+        <!-- F4: Repeat Last Action -->
+        <node oor:name="F4" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Repeat</value></prop>
+        </node>
+        <!-- Ctrl+G: Go To Page -->
+        <node oor:name="G_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:GotoPage</value></prop>
+        </node>
+        <!-- Ctrl+K: Insert Hyperlink (explicit module override) -->
+        <node oor:name="K_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:HyperlinkDialog</value></prop>
+        </node>
+        <!-- Ctrl+Shift+V: Paste Unformatted Text -->
+        <node oor:name="V_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteUnformatted</value></prop>
+        </node>
+        <!-- Ctrl+Alt+V: Paste Special -->
+        <node oor:name="V_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop>
+        </node>
+      </node>
+
+      <!-- ==================== CALC (MS Excel parity) ==================== -->
+      <node oor:name="com.sun.star.sheet.SpreadsheetDocument">
+        <!-- Alt+=: AutoSum -->
+        <node oor:name="EQUAL_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:AutoSum</value></prop>
+        </node>
+        <!-- Ctrl+5: Strikethrough -->
+        <node oor:name="5_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Strikeout</value></prop>
+        </node>
+        <!-- Ctrl+R: Fill Right (pairs with Ctrl+D Fill Down) -->
+        <node oor:name="R_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FillRight</value></prop>
+        </node>
+        <!-- Ctrl+9 / Ctrl+Shift+9: Hide / Unhide Rows -->
+        <node oor:name="9_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:HideRow</value></prop>
+        </node>
+        <node oor:name="9_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:ShowRow</value></prop>
+        </node>
+        <!-- Ctrl+0 / Ctrl+Shift+0: Hide / Unhide Columns -->
+        <node oor:name="0_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:HideColumn</value></prop>
+        </node>
+        <node oor:name="0_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:ShowColumn</value></prop>
+        </node>
+        <!-- Shift+F11: Insert Worksheet -->
+        <node oor:name="F11_SHIFT" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Insert</value></prop>
+        </node>
+        <!-- Ctrl+K: Insert Hyperlink -->
+        <node oor:name="K_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:HyperlinkDialog</value></prop>
+        </node>
+        <!-- Ctrl+Shift+C: Format Painter -->
+        <node oor:name="C_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FormatPaintbrush</value></prop>
+        </node>
+        <!-- Ctrl+Shift+V: Paste Unformatted / Ctrl+Alt+V: Paste Special -->
+        <node oor:name="V_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteUnformatted</value></prop>
+        </node>
+        <node oor:name="V_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop>
+        </node>
+      </node>
+
+      <!-- ==================== IMPRESS (MS PowerPoint parity) ==================== -->
+      <node oor:name="com.sun.star.presentation.PresentationDocument">
+        <!-- Ctrl+D: Duplicate Slide -->
+        <node oor:name="D_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:DuplicatePage</value></prop>
+        </node>
+        <!-- Ctrl+G / Ctrl+Shift+G: Group / Ungroup Objects -->
+        <node oor:name="G_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FormatGroup</value></prop>
+        </node>
+        <node oor:name="G_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FormatUngroup</value></prop>
+        </node>
+        <!-- Ctrl+K: Insert Hyperlink -->
+        <node oor:name="K_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:HyperlinkDialog</value></prop>
+        </node>
+        <!-- Ctrl+Shift+C: Format Painter -->
+        <node oor:name="C_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:FormatPaintbrush</value></prop>
+        </node>
+        <!-- Ctrl+] / Ctrl+[: Grow / Shrink Font Size -->
+        <node oor:name="BRACKETRIGHT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Grow</value></prop>
+        </node>
+        <node oor:name="BRACKETLEFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:Shrink</value></prop>
+        </node>
+        <!-- Ctrl+Shift+V: Paste Unformatted / Ctrl+Alt+V: Paste Special -->
+        <node oor:name="V_SHIFT_MOD1" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteUnformatted</value></prop>
+        </node>
+        <node oor:name="V_MOD1_MOD2" oor:op="replace">
+          <prop oor:name="Command"><value xml:lang="en-US">.uno:PasteSpecial</value></prop>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

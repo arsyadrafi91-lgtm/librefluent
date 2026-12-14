@@ -1,0 +1,99 @@
+{
+  "libreoffice_version": "LibreOffice 24.2.7.2 420(Build:2)",
+  "runs": 3,
+  "workloads": {
+    "writer_docx": {
+      "stock_median_ms": 1484.3,
+      "patched_median_ms": 1710.2,
+      "delta_pct": 15.2,
+      "stock_peak_rss_mb": 224.1,
+      "patched_peak_rss_mb": 224.5,
+      "stock_runs_ms": [
+        1295.3,
+        1484.3,
+        1945.0
+      ],
+      "patched_runs_ms": [
+        1315.9,
+        1763.4,
+        1710.2
+      ]
+    },
+    "calc_xlsx": {
+      "stock_median_ms": 1224.0,
+      "patched_median_ms": 1334.6,
+      "delta_pct": 9.0,
+      "stock_peak_rss_mb": 224.0,
+      "patched_peak_rss_mb": 224.4,
+      "stock_runs_ms": [
+        1283.8,
+        1178.2,
+        1224.0
+      ],
+      "patched_runs_ms": [
+        1334.6,
+        1201.5,
+        1416.9
+      ]
+    },
+    "impress_pptx": {
+      "stock_median_ms": 1400.0,
+      "patched_median_ms": 1340.1,
+      "delta_pct": -4.3,
+      "stock_peak_rss_mb": 224.0,
+      "patched_peak_rss_mb": 224.5,
+      "stock_runs_ms": [
+        1693.5,
+        1400.0,
+        1362.2
+      ],
+      "patched_runs_ms": [
+        1572.2,
+        1340.1,
+        1339.7
+      ]
+    }
+  },
+  "fonts": {
+    "Calibri": {
+      "resolved_family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Cambria": {
+      "resolved_family": "Liberation Serif",
+      "file": "LiberationSerif-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Arial": {
+      "resolved_family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Times New Roman": {
+      "resolved_family": "Liberation Serif",
+      "file": "LiberationSerif-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Courier New": {
+      "resolved_family": "Liberation Mono",
+      "file": "LiberationMono-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Segoe UI": {
+      "resolved_family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Aptos": {
+      "resolved_family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Georgia": {
+      "resolved_family": "Liberation Serif",
+      "file": "LiberationSerif-Regular.ttf",
+      "metric_compatible": false
+    }
+  }
+}

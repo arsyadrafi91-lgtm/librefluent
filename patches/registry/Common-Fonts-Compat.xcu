@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Common"
+    oor:package="org.openoffice.Office">
+  <!-- Avoid repetitive "Confirm File Format" popups when saving .docx/.xlsx/.pptx -->
+  <node oor:name="Save">
+    <node oor:name="Document">
+      <prop oor:name="WarnAlienFormat" oor:type="xs:boolean">
+        <value>false</value>
+      </prop>
+    </node>
+  </node>
+
+  <!-- Internal LibreOffice metric-compatible font replacement table -->
+  <node oor:name="Font">
+    <node oor:name="Substitution">
+      <prop oor:name="Replacement" oor:type="xs:boolean">
+        <value>true</value>
+      </prop>
+      <node oor:name="FontPairs">
+        <node oor:name="LibreFluent_Calibri" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Calibri</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Carlito</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_Cambria" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Cambria</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Caladea</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_Aptos" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Aptos</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Carlito</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_Arial" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Arial</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Liberation Sans</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_TimesNewRoman" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Times New Roman</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Liberation Serif</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_CourierNew" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Courier New</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Liberation Mono</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+        <node oor:name="LibreFluent_Georgia" oor:op="replace">
+          <prop oor:name="ReplaceFont" oor:type="xs:string"><value>Georgia</value></prop>
+          <prop oor:name="SubstituteFont" oor:type="xs:string"><value>Caladea</value></prop>
+          <prop oor:name="OnScreenOnly" oor:type="xs:boolean"><value>false</value></prop>
+          <prop oor:name="Always" oor:type="xs:boolean"><value>true</value></prop>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

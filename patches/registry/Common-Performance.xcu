@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Common"
+    oor:package="org.openoffice.Office">
+  <!-- Ultra-light startup & runtime tuning -->
+  <node oor:name="Misc">
+    <prop oor:name="PreloadJVM" oor:type="xs:boolean">
+      <value>false</value>
+    </prop>
+    <prop oor:name="ShowTipOfTheDay" oor:type="xs:boolean">
+      <value>false</value>
+    </prop>
+    <prop oor:name="CrashReport" oor:type="xs:boolean">
+      <value>false</value>
+    </prop>
+    <prop oor:name="UseOpenCL" oor:type="xs:boolean">
+      <value>false</value>
+    </prop>
+    <prop oor:name="SymbolStyle" oor:type="xs:string">
+      <value>colibre_svg</value>
+    </prop>
+  </node>
+
+  <!-- Memory-conscious cache limits for 4GB-8GB Linux laptops -->
+  <node oor:name="Cache">
+    <node oor:name="GraphicManager">
+      <prop oor:name="GraphicSwappingEnabled" oor:type="xs:boolean">
+        <value>true</value>
+      </prop>
+      <!-- 128 MB graphic cache ceiling (down from 300 MB default) -->
+      <prop oor:name="GraphicMemoryLimit" oor:type="xs:int">
+        <value>134217728</value>
+      </prop>
+      <!-- Swap idle images after 180 seconds -->
+      <prop oor:name="GraphicAllowedIdleTime" oor:type="xs:int">
+        <value>180</value>
+      </prop>
+    </node>
+    <node oor:name="DrawingEngine">
+      <prop oor:name="OLE_Objects" oor:type="xs:int">
+        <value>50</value>
+      </prop>
+    </node>
+    <node oor:name="Writer">
+      <prop oor:name="OLE_Objects" oor:type="xs:int">
+        <value>20</value>
+      </prop>
+    </node>
+  </node>
+
+  <!-- Faster saves & lighter memory usage -->
+  <node oor:name="Save">
+    <node oor:name="Document">
+      <prop oor:name="GenerateThumbnail" oor:type="xs:boolean">
+        <value>false</value>
+      </prop>
+    </node>
+  </node>
+
+  <node oor:name="Undo">
+    <prop oor:name="Steps" oor:type="xs:int">
+      <value>50</value>
+    </prop>
+  </node>
+
+  <!-- Lean native GTK3/Cairo rendering on Linux -->
+  <node oor:name="VCL">
+    <prop oor:name="UseSkia" oor:type="xs:boolean">
+      <value>false</value>
+    </prop>
+  </node>
+</oor:component-data>

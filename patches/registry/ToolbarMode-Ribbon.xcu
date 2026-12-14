@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="ToolbarMode"
+    oor:package="org.openoffice.Office.UI">
+  <!-- Activate Tabbed Ribbon (notebookbar.ui) across Writer, Calc, Impress, Draw -->
+  <prop oor:name="ActiveWriter" oor:type="xs:string">
+    <value>notebookbar.ui</value>
+  </prop>
+  <prop oor:name="ActiveCalc" oor:type="xs:string">
+    <value>notebookbar.ui</value>
+  </prop>
+  <prop oor:name="ActiveImpress" oor:type="xs:string">
+    <value>notebookbar.ui</value>
+  </prop>
+  <prop oor:name="ActiveDraw" oor:type="xs:string">
+    <value>notebookbar.ui</value>
+  </prop>
+
+  <node oor:name="Applications">
+    <node oor:name="Writer">
+      <prop oor:name="Active" oor:type="xs:string">
+        <value>Tabbed</value>
+      </prop>
+    </node>
+    <node oor:name="Calc">
+      <prop oor:name="Active" oor:type="xs:string">
+        <value>Tabbed</value>
+      </prop>
+    </node>
+    <node oor:name="Impress">
+      <prop oor:name="Active" oor:type="xs:string">
+        <value>Tabbed</value>
+      </prop>
+    </node>
+    <node oor:name="Draw">
+      <prop oor:name="Active" oor:type="xs:string">
+        <value>Tabbed</value>
+      </prop>
+    </node>
+  </node>
+</oor:component-data>

@@ -1,0 +1,22 @@
+# Build artifacts & generated packages
+build/
+dist/
+*.oxt
+*.deb
+*.tmp
+
+# Local backups & temporary profiles
+.backups/
+tmp-profile/
+tests/output/
+tests/*.pdf
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor files
+.DS_Store
+*~
+*.swp

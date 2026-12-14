@@ -1,0 +1,103 @@
+{
+  "libreoffice_version": "LibreOffice 24.2.7.2 420(Build:2)",
+  "profile_dir": "/tmp/librefluent-stock-profile-fv3eim9h",
+  "runs_per_workload": 3,
+  "workloads": {
+    "writer_docx": {
+      "median_ms": 731.2,
+      "min_ms": 726.0,
+      "max_ms": 759.8,
+      "peak_rss_mb": 218.0,
+      "runs_ms": [
+        726.0,
+        731.2,
+        759.8
+      ],
+      "errors": [
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly"
+      ]
+    },
+    "calc_xlsx": {
+      "median_ms": 928.6,
+      "min_ms": 800.0,
+      "max_ms": 1034.6,
+      "peak_rss_mb": 223.0,
+      "runs_ms": [
+        800.0,
+        928.6,
+        1034.6
+      ],
+      "errors": [
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly"
+      ]
+    },
+    "impress_pptx": {
+      "median_ms": 1174.8,
+      "min_ms": 1173.3,
+      "max_ms": 1203.8,
+      "peak_rss_mb": 224.0,
+      "runs_ms": [
+        1203.8,
+        1174.8,
+        1173.3
+      ],
+      "errors": [
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly",
+        "rc=0: Warning: failed to launch javaldx - java may not function correctly"
+      ]
+    }
+  },
+  "fonts": {
+    "Calibri": {
+      "resolved_family": "Noto Sans",
+      "file": "NotoSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Cambria": {
+      "resolved_family": "Noto Serif",
+      "file": "NotoSerif-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Arial": {
+      "resolved_family": "Liberation Sans",
+      "file": "LiberationSans-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Times New Roman": {
+      "resolved_family": "Liberation Serif",
+      "file": "LiberationSerif-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Courier New": {
+      "resolved_family": "Liberation Mono",
+      "file": "LiberationMono-Regular.ttf",
+      "metric_compatible": true
+    },
+    "Segoe UI": {
+      "resolved_family": "Noto Sans",
+      "file": "NotoSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Aptos": {
+      "resolved_family": "Noto Sans",
+      "file": "NotoSans-Regular.ttf",
+      "metric_compatible": false
+    },
+    "Georgia": {
+      "resolved_family": "Noto Serif",
+      "file": "NotoSerif-Regular.ttf",
+      "metric_compatible": false
+    }
+  },
+  "first_run_init": {
+    "elapsed_ms": 882.4,
+    "peak_rss_mb": 213.1,
+    "returncode": 0,
+    "stderr": "Warning: failed to launch javaldx - java may not function correctly"
+  }
+}

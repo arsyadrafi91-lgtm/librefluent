@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Setup"
+    oor:package="org.openoffice">
+  <node oor:name="Office">
+    <node oor:name="Factories">
+      <!-- Save Writer documents as .docx (Word 2007-365) by default -->
+      <node oor:name="com.sun.star.text.TextDocument">
+        <prop oor:name="ooSetupFactoryDefaultFilter" oor:type="xs:string">
+          <value>MS Word 2007 XML</value>
+        </prop>
+      </node>
+      <!-- Save Calc spreadsheets as .xlsx (Excel 2007-365) by default -->
+      <node oor:name="com.sun.star.sheet.SpreadsheetDocument">
+        <prop oor:name="ooSetupFactoryDefaultFilter" oor:type="xs:string">
+          <value>Calc MS Excel 2007 XML</value>
+        </prop>
+      </node>
+      <!-- Save Impress presentations as .pptx (PowerPoint 2007-365) by default -->
+      <node oor:name="com.sun.star.presentation.PresentationDocument">
+        <prop oor:name="ooSetupFactoryDefaultFilter" oor:type="xs:string">
+          <value>Impress MS PowerPoint 2007 XML</value>
+        </prop>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Writer"
+    oor:package="org.openoffice.Office">
+  <!--
+    Use Calibri 11pt (388 in 1/100mm) and Cambria 14pt (494 in 1/100mm) as default
+    document fonts. On Linux, LibreFluent maps these seamlessly to Carlito & Caladea
+    (1:1 metric identical), while on Windows MS Word they render natively with zero reflow.
+  -->
+  <node oor:name="DefaultFont">
+    <prop oor:name="Standard" oor:type="xs:string">
+      <value>Calibri</value>
+    </prop>
+    <prop oor:name="StandardHeight" oor:type="xs:int">
+      <value>388</value>
+    </prop>
+    <prop oor:name="Heading" oor:type="xs:string">
+      <value>Cambria</value>
+    </prop>
+    <prop oor:name="HeadingHeight" oor:type="xs:int">
+      <value>494</value>
+    </prop>
+    <prop oor:name="List" oor:type="xs:string">
+      <value>Calibri</value>
+    </prop>
+    <prop oor:name="Caption" oor:type="xs:string">
+      <value>Calibri</value>
+    </prop>
+    <prop oor:name="Index" oor:type="xs:string">
+      <value>Calibri</value>
+    </prop>
+  </node>
+</oor:component-data>

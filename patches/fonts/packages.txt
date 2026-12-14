@@ -1,0 +1,9 @@
+# Open-source metric-compatible font packages for Debian / Ubuntu / Linux Mint
+# Calibri  -> Carlito
+fonts-crosextra-carlito
+# Cambria  -> Caladea
+fonts-crosextra-caladea
+# Arial, Times New Roman, Courier New -> Liberation family
+fonts-liberation
+# Symbol / math glyphs
+fonts-opensymbol
